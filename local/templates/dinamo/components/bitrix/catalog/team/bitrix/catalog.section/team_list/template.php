@@ -15,7 +15,18 @@ $this->setFrameMode(true);
 ?>
 <? if (!empty($arResult['ITEMS'])): ?>
     <div class="list_team flex">
-        <? foreach ($arResult['ITEMS'] as $arItem): $arProp = $arItem['PROPERTIES']; ?>
+        <? foreach ($arResult['ITEMS'] as $arItem): $arProp = $arItem['PROPERTIES'];
+// Exported portraits style roster previews only; dialogs use the CMS detail image.
+$portraitMap = ['укневичус анна'=>'uknevichus-card','лабзина анастасия'=>'labzina-card','шупенева анастасия'=>'shupeneva-card','курносов игорь'=>'kurnosov','фархатов анатолий'=>'farkhatov','беззапонный сергей'=>'bezzaponny','укневичус сергей'=>'uknevichus-coach','стреков андрей'=>'strekov','холмин андрей'=>'kholmin','макрогузова екатерина'=>'makroguzova','некрасова марина'=>'nekrasova'];
+$normalizedName = str_replace('ё', 'е', mb_strtolower($arItem['NAME']));
+foreach ($portraitMap as $key => $assetName) {
+    $assetPath = SITE_TEMPLATE_PATH . '/img/redesign/portraits/' . $assetName . '.webp';
+    if (mb_strpos($normalizedName, $key) !== false && file_exists($_SERVER['DOCUMENT_ROOT'] . $assetPath)) {
+        $arItem['PREVIEW_PICTURE']['SRC'] = $assetPath;
+        break;
+    }
+}
+?>
             <a class="player" data-fancybox data-src="#hidden-content-<?=$arItem['ID'] ?>" href="javascript:;">
                 <div class="card_sport">
                     <div class="img_with_wave">
@@ -40,8 +51,10 @@ $this->setFrameMode(true);
                         <div class="flex card_sport_place">
                             <div class="card_sport">
                                 <div class="img_with_wave only_bot_wave">
-                                    <? if (!empty($arItem['PREVIEW_PICTURE']['SRC'])): ?>
-                                        <div class="block"></div>
+									<div class="block"></div>
+									<? if (!empty($arItem['DETAIL_PICTURE']['SRC'])): ?>
+                                        <img src="<?=$arItem['DETAIL_PICTURE']['SRC'] ?>" alt="<?=$arItem['DETAIL_PICTURE']['ALT'] ?>">
+                                    <? elseif (!empty($arItem['PREVIEW_PICTURE']['SRC'])): ?>
                                         <img src="<?=$arItem['PREVIEW_PICTURE']['SRC'] ?>" alt="<?=$arItem['PREVIEW_PICTURE']['ALT'] ?>">
                                     <? endif ?>
                                     <div class="b-wave"></div>
@@ -98,6 +111,16 @@ $this->setFrameMode(true);
                                     </div>
                                 <? endif ?>
                             </div>
+							<? if (!empty($arProp['CAREER']['VALUE'])): ?>
+                                <div class="achievements">
+                                    <p class="type"><?=$arProp['CAREER']['NAME'] ?></p>
+                                    <ul>
+                                        <? foreach ($arProp['CAREER']['VALUE'] as $career): ?>
+                                            <li><?=$career ?></li>
+                                        <? endforeach; ?>
+                                    </ul>
+                                </div>
+                            <? endif ?>
                             <? if (!empty($arProp['ACHIEV']['VALUE'])): ?>
                                 <div class="achievements">
                                     <p class="type"><?=$arProp['ACHIEV']['NAME'] ?></p>

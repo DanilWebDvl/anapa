@@ -1,56 +1,53 @@
 <?
 $aMenuLinks = Array(
 	Array(
-		"Новости",
-		"/news/",
+		"Новости", 
+		"/news/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Команда",
-		"/team/",
+		"Команда", 
+		"/team/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Клуб",
-		"/club/",
+		"Клуб", 
+		"/club/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Медиа",
-		"/media/",
+		"Медиа", 
+		"/media/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"Академия ВФВ",
-		"https://vfvakademiya.ru",
-
-		Array(),
-		Array('HIGHLIGHT' => true),
-
-		""
+		"Академия ВФВ", 
+		"https://vfvakademiya.ru", 
+		Array(), 
+		Array("HIGHLIGHT"=>"1"), 
+		"" 
 	),
 	Array(
-		"Волейград",
-
-		"/about/",
+		"Волейград", 
+		"https://volleygrad.ru/", 
 		Array(), 
 		Array(), 
 		"" 
 	),
 	Array(
-		"",
-		"",
-		Array(),
-		Array(),
-		""
+		"", 
+		"", 
+		Array(), 
+		Array(), 
+		"" 
 	)
 );
 ?>

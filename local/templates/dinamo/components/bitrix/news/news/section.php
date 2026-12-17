@@ -12,7 +12,7 @@
 /** @var CBitrixComponent $component */
 $this->setFrameMode(true);
 $arParams['SET_TITLE'] = 'Y';
-$arParams['NEWS_COUNT'] = '6';
+$arParams['NEWS_COUNT'] = in_array($arResult['VARIABLES']['SECTION_CODE'], ['stati', 'intervyu'], true) ? '13' : '6';
 include 'filter.php';
 ?>
 <section class="page_interviews_place def_pt_page">

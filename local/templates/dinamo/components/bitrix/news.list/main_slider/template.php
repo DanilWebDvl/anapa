@@ -24,7 +24,13 @@ $this->setFrameMode(true);
                         </video>
                     <? else: ?>
                         <picture>
-                            <img src="<?=$arItem['PREVIEW_PICTURE']['SRC'] ?>" alt="<?=$arItem['PREVIEW_PICTURE']['ALT'] ?>">
+							<?if($arItem['PROPERTIES']['LINK']['VALUE']!=''):?>
+								<a href="<?=$arItem['PROPERTIES']['LINK']['VALUE'] ?>">
+							<?endif;?>
+									<img src="<?=$arItem['PREVIEW_PICTURE']['SRC'] ?>" alt="<?=$arItem['PREVIEW_PICTURE']['ALT'] ?>">
+							<?if($arItem['PROPERTIES']['LINK']['VALUE']!=''):?>
+								</a>
+							<?endif;?>
                         </picture>
                     <? endif; ?>
                     <? if (!empty($arItem['PROPERTIES']['VIDEO']['VALUE']['path'])): ?>

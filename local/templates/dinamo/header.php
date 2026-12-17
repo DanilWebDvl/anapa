@@ -6,16 +6,26 @@ global $USER, $APPLICATION;
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="<?= LANGUAGE_ID ?>" lang="<?= LANGUAGE_ID ?>">
 <head>
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <?
     $asset = Bitrix\Main\Page\Asset::getInstance();
+    $asset->addCss(SITE_TEMPLATE_PATH . '/fonts/fonts.css');
     $asset->addCss(SITE_TEMPLATE_PATH . '/css/main.css');
     $asset->addCss(SITE_TEMPLATE_PATH . '/css/custom.css');
     $asset->addCss(SITE_TEMPLATE_PATH . '/css/media.css');
     $asset->addCss(SITE_TEMPLATE_PATH . '/vendor/slick/slick.css');
     $asset->addCss(SITE_TEMPLATE_PATH . '/vendor/owlcarousel/owl.carousel.min.css');
     $asset->addCss(SITE_TEMPLATE_PATH . '/vendor/fancybox/jquery.fancybox.min.css');
+    if ($APPLICATION->GetCurPage() === '/') {
+        $asset->addCss(SITE_TEMPLATE_PATH . '/css/home26.css?v=1');
+        $asset->addJs(SITE_TEMPLATE_PATH . '/js/home26.js?v=1');
+    } else {
+        $asset->addCss(SITE_TEMPLATE_PATH . '/css/site26-shared.css');
+        $asset->addCss(SITE_TEMPLATE_PATH . '/css/site26-pages.css');
+        $asset->addJs(SITE_TEMPLATE_PATH . '/js/site26-common.js?v=20261027-arena-carousel');
+    }
 
+    $asset->addCss(SITE_TEMPLATE_PATH . '/css/pdf26.css?v=20261027-news-grid');
     $asset->addJs(SITE_TEMPLATE_PATH . '/vendor/jquery-2.1.3.min.js');
     $asset->addJs(SITE_TEMPLATE_PATH . '/js/main.js');
     $asset->addJs(SITE_TEMPLATE_PATH . '/js/custom.js');
@@ -27,9 +37,19 @@ global $USER, $APPLICATION;
     <?$APPLICATION->ShowHead();?>
 </head>
 <?
-$is_main_page = ($APPLICATION->GetCurPage() == '/') ? true : false;
+$is_main_page = ($APPLICATION->GetCurPage() == '/');
+$currentPath = $APPLICATION->GetCurPage();
+$isNewsDetail = (bool)preg_match('#^/news/[^/]+/[^/]+/#', $currentPath);
+$isMediaDetail = (bool)preg_match('#^/media/photo/[^/]+/#', $currentPath);
+$isClubSection = in_array($currentPath, ['/club/', '/club/istoriya/', '/club/arena/', '/club/gimn/']);
+$coverTitle = null;
+if (strpos($currentPath, '/news/') === 0) $coverTitle = 'Новости';
+if (preg_match('#^/team/(igroki|trenery)/#', $currentPath) || $currentPath === '/team/') $coverTitle = 'Команда';
+if ($isClubSection) $coverTitle = 'Клуб';
+if (strpos($currentPath, '/media/') === 0) $coverTitle = 'Медиа';
+
 ?>
-<body class="<?=$is_main_page ?:'other_page' ?>">
+<body data-path="<?=htmlspecialcharsbx($currentPath)?>" class="<?=$is_main_page ? 'home26' : 'other_page inner26 section-' . preg_replace('/[^a-z0-9_-]/i', '', explode('/', trim($APPLICATION->GetCurPage(), '/'))[0]) . ($isNewsDetail ? ' view-detail' : '') . ($isMediaDetail ? ' view-gallery' : '') . ($currentPath === '/club/' ? ' view-leadership' : '') ?>">
 <header>
     <? if ($is_main_page): ?>
         <div class="sb_share"></div>
@@ -37,7 +57,7 @@ $is_main_page = ($APPLICATION->GetCurPage() == '/') ? true : false;
     <div class="container_ui">
         <div class="flex flex-between">
             <div class="logo_place">
-                <a href="/"><? include $_SERVER['DOCUMENT_ROOT'] . SITE_TEMPLATE_PATH. '/img/ico/Logo.svg'?></a>
+                <a href="/"><img class="home26-logo" src="<?=SITE_TEMPLATE_PATH?>/img/redesign/logo.svg" alt="Динамо-Анапа — женский волейбольный клуб"></a>
             </div>
             <div class="soc_t flex flex-a-center">
                 <?
@@ -125,13 +145,23 @@ $is_main_page = ($APPLICATION->GetCurPage() == '/') ? true : false;
         </div>
     <? endif ?>
 </div>
-<? if (!$is_main_page): ?>
+<? if (!$is_main_page && !$isNewsDetail && !$isMediaDetail): ?>
     <section class="main_banner">
         <!--<div class="center_text"><img src="<?//SITE_TEMPLATE_PATH ?>/img/ico/logo_big.svg" alt=""></div>-->
         <div class="container_ui">
-            <h1 class="page_title"><?=$APPLICATION->ShowTitle(false) ?></h1>
+            <h1 class="page_title"><?php if ($coverTitle !== null) echo htmlspecialcharsbx($coverTitle); else $APPLICATION->ShowTitle(false); ?></h1>
         </div>
     </section>
 <? endif; ?>
 <a class="but_to_top js_but_to_top"></a>
 <main>
+<?php if ($isMediaDetail): ?>
+<div class="n26-gallery-heading container_ui"><h1><?php $APPLICATION->ShowTitle(false); ?></h1><a class="btn_link" href="/media/photo/">Все фотоальбомы</a></div>
+<?php endif; ?>
+<?php if ($isClubSection): ?>
+<nav class="n26-clubnav container_ui" aria-label="Разделы клуба">
+<?php foreach (['/club/' => 'Руководство', '/club/istoriya/' => 'История', '/club/arena/' => 'Арена', '/club/gimn/' => 'Гимн'] as $href => $label): ?>
+<a href="<?=$href?>" <?=$currentPath === $href ? 'aria-current="page"' : ''?>><?=$label?></a>
+<?php endforeach; ?>
+</nav>
+<?php endif; ?>

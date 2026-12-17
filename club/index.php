@@ -74,6 +74,7 @@ $APPLICATION->SetTitle("Руководство");
         "USE_SHARE" => "N"
     )
 );?>
+<?php if (\Bitrix\Main\Loader::includeModule('iblock') && CIBlockElement::GetList([], ['IBLOCK_ID' => Module\Project\Helpers\Utils::getIdByCode('rukovodstvo'), 'CODE' => 'rukovodstvo', 'ACTIVE' => 'Y'], false, ['nTopCount' => 1], ['ID'])->Fetch()): ?>
 <?$APPLICATION->IncludeComponent(
     "bitrix:news.detail",
     "page",
@@ -126,4 +127,5 @@ $APPLICATION->SetTitle("Руководство");
         "USE_SHARE" => "N"
     )
 );?>
-<? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>
+
+<?php endif; ?><? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>

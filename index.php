@@ -1,12 +1,10 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
 $APPLICATION->SetTitle("Динамо-Анапа");
-include $_SERVER['DOCUMENT_ROOT'] . 'filters.php';
-?>
-
-<?$APPLICATION->IncludeComponent(
+include $_SERVER['DOCUMENT_ROOT'] . '/filters.php';
+?><?$APPLICATION->IncludeComponent(
 	"bitrix:news.list",
-	"main_slider",
+	"home26_slider",
 	Array(
 		"ACTIVE_DATE_FORMAT" => "d.m.Y",
 		"ADD_SECTIONS_CHAIN" => "N",
@@ -60,8 +58,75 @@ include $_SERVER['DOCUMENT_ROOT'] . 'filters.php';
 		"SORT_ORDER2" => "ASC",
 		"STRICT_SECTION_CHECK" => "N"
 	)
-);?>
-<h3 class="container_ui" style="text-align: center;"></h3>
+);?> <style>
+.home26 .broadcast.h26-container {
+  box-sizing: border-box;
+  margin-block: 36px 0;
+  padding: 28px clamp(22px, 3.3vw, 48px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-radius: 18px;
+  background: linear-gradient(105deg, #062a50 20%, #123e78 100%);
+  color: #fff;
+}
+.home26 .broadcast h2 {
+  margin: 0 0 9px;
+  color: #fff;
+  font: 500 clamp(30px, 3vw, 46px)/1.05 var(--h26-display);
+  text-transform: uppercase;
+}
+.home26 .broadcast p {
+  margin: 0;
+  color: #e6f4ff;
+  font: 400 clamp(15px, 1.5vw, 19px)/1.45 var(--h26-body);
+}
+.home26 .broadcast time { white-space: nowrap; }
+.home26 .broadcast .broadcast-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: #e6f4ff;
+  color: #062a50;
+  font: 500 20px/1.15 var(--h26-display);
+  text-decoration: none;
+}
+.home26 .broadcast .broadcast-link:hover { background: #fff; }
+.home26 .broadcast .broadcast-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.home26 .broadcast-play {
+  width: 0;
+  height: 0;
+  border-block: 6px solid transparent;
+  border-left: 9px solid currentColor;
+}
+.home26 .broadcast + .h26-matches { margin-top: 36px; }
+@media (max-width: 600px) {
+  .home26 .broadcast.h26-container { margin-top: 24px; padding: 22px; gap: 18px; }
+  .home26 .broadcast .broadcast-link { width: 100%; }
+  .home26 .broadcast + .h26-matches { margin-top: 24px; }
+}
+</style> <!--
+<section class="broadcast h26-container" aria-labelledby="broadcast-title">
+<div>
+	<h2 id="broadcast-title">Трансляция матча</h2>
+	<p>
+		Динамо Анапа - Амурские Тигрицы<br>
+		<time datetime="2026-12-05T17:00:00+03:00">6 декабря в 17:00</time>
+	</p>
+</div>
+ <a href="https://volley.ru/games/01KZ8KM26M8VPH19M84P3A0MC7?t=glbtab-1" class="broadcast-link"> <span class="broadcast-play" aria-hidden="true"></span>
+Смотреть трансляцию </a> </section>
+-->
  <?$APPLICATION->IncludeComponent(
 	"custom:last.season",
 	"",
@@ -72,11 +137,12 @@ include $_SERVER['DOCUMENT_ROOT'] . 'filters.php';
 		"NEWS_COUNT" => 11,
 		"SORT_BY" => "PROPERTY_DATE",
 		"SORT_ORDER" => "ASC",
-		"TEMPLATE_NAME" => "main_calendar"
+		"TEMPLATE_NAME" => "home26_calendar"
 	)
-);?> <?$APPLICATION->IncludeComponent(
+);?> 
+<?$APPLICATION->IncludeComponent(
 	"bitrix:news.list",
-	"main_news",
+	"home26_news",
 	Array(
 		"ACTIVE_DATE_FORMAT" => "d.m.Y",
 		"ADD_SECTIONS_CHAIN" => "N",
@@ -132,7 +198,8 @@ include $_SERVER['DOCUMENT_ROOT'] . 'filters.php';
 		"STRICT_SECTION_CHECK" => "N",
 		"TITLE_BLOCK" => "Новости"
 	)
-);?> <?
+);?> 
+<?
 
 global $customFilter;
 
@@ -165,7 +232,7 @@ $GLOBALS['customFilter'] = ['ID' => $arId];
 
 ?> <?$APPLICATION->IncludeComponent(
 	"bitrix:catalog.section",
-	"table_main",
+	"home26_table",
 	Array(
 		"ACTION_VARIABLE" => "action",
 		"ADD_PICT_PROP" => "-",
@@ -211,7 +278,7 @@ $GLOBALS['customFilter'] = ['ID' => $arId];
 		"LAZY_LOAD" => "N",
 		"LINE_ELEMENT_COUNT" => "3",
 		"LOAD_ON_SCROLL" => "N",
-		"MAX_ELEMENT_COUNT" => "10",
+		"MAX_ELEMENT_COUNT" => "6",
 		"MESSAGE_404" => "",
 		"MESS_BTN_ADD_TO_BASKET" => "В корзину",
 		"MESS_BTN_BUY" => "Купить",
@@ -258,8 +325,8 @@ $GLOBALS['customFilter'] = ['ID' => $arId];
 		"PRODUCT_SUBSCRIPTION" => "Y",
 		"PROPERTY_CODE_MOBILE" => "",
 		"RELATIVE_QUANTITY_FACTOR" => "",
-		"SECTION_CODE" => "01JZT3JXQZDQTD05G3S78315MW",
-		"SECTION_ID" => "158",
+		"SECTION_CODE" => "01KYPZAKJB0SMM0D6TGV3W0Y85",
+		"SECTION_ID" => "177",
 		"SECTION_ID_VARIABLE" => "SECTION_ID",
 		"SECTION_URL" => "/team/tournament/#SECTION_CODE_PATH#/",
 		"SET_LAST_MODIFIED" => "N",
@@ -303,7 +370,7 @@ $component
     )
 );*/ ?> <?$APPLICATION->IncludeComponent(
 	"bitrix:news.list",
-	"main_team",
+	"home26_team",
 	Array(
 		"ACTIVE_DATE_FORMAT" => "d.m.Y",
 		"ADD_SECTIONS_CHAIN" => "N",
@@ -361,7 +428,7 @@ $component
 	)
 );?> <?$APPLICATION->IncludeComponent(
 	"custom:media_main",
-	"",
+	"home26",
 	Array(
 		"IBLOCK_ID_PHOTO" => Module\Project\Helpers\Utils::getIdByCode('photo'),
 		"IBLOCK_ID_VIDEO" => Module\Project\Helpers\Utils::getIdByCode('video'),
@@ -370,4 +437,4 @@ $component
 		"PAGER_TITLE" => "ВСЕ МЕДИА",
 		"TITLE_BLOCK" => "Медиа"
 	)
-);?><br><? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>
+);?><? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>

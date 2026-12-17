@@ -1,43 +1,14 @@
-<? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
-/** @var array $arParams */
-/** @var array $arResult */
-/** @global CMain $APPLICATION */
-/** @global CUser $USER */
-/** @global CDatabase $DB */
-/** @var CBitrixComponentTemplate $this */
-/** @var string $templateName */
-/** @var string $templateFile */
-/** @var string $templateFolder */
-/** @var string $componentPath */
-/** @var CBitrixComponent $component */
+<?php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 $this->setFrameMode(true);
-
-use Bitrix\Main\Localization\Loc;
-
-if (!$arResult["NavShowAlways"]) {
-    if ($arResult["NavRecordCount"] == 0 || ($arResult["NavPageCount"] == 1 && $arResult["NavShowAll"] == false))
-        return;
-}
-
-$title = $arResult["NavTitle"] ?: Loc::getMessage('IT_SHOW_MORE_BT_TITLE');
-$iblockId = '';
-if (is_object($arParams["NAV_RESULT"]) && is_subclass_of($arParams["NAV_RESULT"], "CAllDBResult")) {
-    $dbresult = $arParams["NAV_RESULT"];
-    $iblockId = $dbresult->_LAST_IBLOCK_ID ?: '';
-
-}
-
-
-$navNum = $arResult["NavNum"];
-$firstPageUrl = $arResult["sUrlPathParams"];
-$baseUrl = $arResult["sUrlPathParams"] . "PAGEN_$navNum=";
-$currPage = $arResult["NavPageNomer"];
-$pageCnt = $arResult["NavPageCount"];
-
+$count=(int)$arResult['NavPageCount']; $current=(int)$arResult['NavPageNomer'];
+if ($count < 2) return;
+$base=$arResult['sUrlPathParams'].'PAGEN_'.(int)$arResult['NavNum'].'=';
+$pages=array_unique(array_merge([1], range(max(1,$current-1),min($count,$current+2)),[$count])); sort($pages);
 ?>
-
-<? if ($currPage < $pageCnt): ?>
-    <a href="<?= $baseUrl . ($currPage + 1) ?>"
-       onclick="handlePager(this, <?= $navNum . $iblockId ?>, true); return false"
-       class="btn_link"><?= $title ?></a>
-<? endif ?>
+<nav class="n26-pagination" aria-label="Страницы">
+ <?php if ($current>1): ?><a href="<?=htmlspecialcharsbx($base.($current-1))?>" aria-label="Предыдущая страница">‹</a><?php endif; ?>
+ <?php $prev=0; foreach ($pages as $page): if ($page>$prev+1): ?><span>…</span><?php endif; ?>
+ <?php if ($page===$current): ?><span aria-current="page"><?=$page?></span><?php else: ?><a href="<?=htmlspecialcharsbx($base.$page)?>"><?=$page?></a><?php endif; $prev=$page; endforeach; ?>
+ <?php if ($current<$count): ?><a href="<?=htmlspecialcharsbx($base.($current+1))?>" aria-label="Следующая страница">›</a><?php endif; ?>
+</nav>

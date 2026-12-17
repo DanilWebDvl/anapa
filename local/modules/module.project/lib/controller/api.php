@@ -26,62 +26,60 @@ class Api extends Controller
     public static function competitionAction()
     {
         $link = 'https://volley.ru/api/';
-        $link .= 'competition?limit=50';
+        $link .= 'competition?limit=1000';
         $strJson = self::getQuery($link);
-        if($strJson){
+        if ($strJson) {
             return json_decode($strJson)->results;
         }
         return [];
     }
-    public static function gameAction($competition_id,$team_id='', $multi = false)
+
+    public static function gameAction($competition_id, $team_id = '', $other = '', $limit = 1000)
     {
         //https://volley.ru/api/game?competition_id=01H7W0X1HT6BV10RKHMKXE0SZX&limit=1000
         //https://volley.ru/api/game?competition_id=XXXX&team_id=YYYY&limit=1000
         $link = 'https://volley.ru/api/';
         $link .= 'game';
-        if($competition_id){
+        if ($competition_id) { 
             $link .= '?competition_id=' . $competition_id;
         }
-        if($team_id){
+        if ($team_id) {
             $link .= '&team_id=' . $team_id;
         }
-        $link .='&limit=1000';
-        if ($multi)
-        {
-            $link .= '&multi=1';
-        }
+        $limit = max(1, (int)$limit);
+        $link .= '&limit=' . $limit;
+        $link .= $other;
         $strJson = self::getQuery($link);
-        if($strJson){
+        if ($strJson) {
             return json_decode($strJson)->results;
         }
         return [];
     }
-    public static function competitionresultsAction($competition_id, $multi = false)
+
+    public static function competitionresultsAction($competition_id)
     {
         //https://volley.ru/api/competitionresult?competition_id=01H6X1MDX4D2KA17J3E9A51MWP
         $link = 'https://volley.ru/api/competitionresult';
-        if($competition_id){
+        if ($competition_id) {
             $link .= '?competition_id=' . $competition_id . '&limit=1000';
         }
-        if ($multi)
-        {
-            $link .= '&multi=1';
-        }
+        //\_::d($link);
         $strJson = self::getQuery($link);
-        if($strJson){
+        if ($strJson) {
             return json_decode($strJson);
         }
         return [];
     }
+
     public static function teamresultsAction($team_id)
     {
         $link = 'https://volley.ru/api/team';
-        if($team_id){
+        if ($team_id) {
             $link .= '?team_id=' . $team_id;
         }
 
         $strJson = self::getQuery($link);
-        if($strJson){
+        if ($strJson) {
             return json_decode($strJson);
         }
         return [];

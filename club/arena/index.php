@@ -2,6 +2,20 @@
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetPageProperty("title", "Универсальный спортивный комплекс «Волейград Арена» –  домашняя арена волейбольного клуба «Динамо-Анапа»");
 $APPLICATION->SetTitle("Арена");
+if (\Bitrix\Main\Loader::includeModule('fileman')) {
+    CMedialib::Init();
+    $collectionID = 9; 
+    $arItems = CMedialibItem::GetList([
+        'arCollections' => [$collectionID]
+    ]);
+	$arImg=[];
+    foreach ($arItems as $arItem) {
+        $imagePath = $arItem['PATH']; 
+        $imageName = $arItem['NAME']; 
+
+        $arImg[]='<img src="' . htmlspecialcharsbx($imagePath) . '" alt="' . htmlspecialcharsbx($imageName) . '">';
+    }
+}
 ?>
 <div class="container_ui def_pt_page">
     <?
@@ -23,14 +37,13 @@ $APPLICATION->SetTitle("Арена");
     );
     ?>
 </div>
-<div class="container_content">
-    <h2>Универсальный спортивный комплекс «Волейград Арена» – домашняя арена волейбольного клуба «Динамо-Анапа»</h2>
+<article class="container_ui n26-club-copy n26-arena"><h2>Волейград Арена</h2><p class="n26-arena-intro">Универсальный спортивный комплекс «Волейград Арена» – домашняя арена волейбольного клуба «Динамо-Анапа»</p><div class="n26-prose-panel">
     <p>УСК «Волейград Арена» – это один из крупнейших в РФ спорткомплексов международного уровня. Открытие комплекса состоялось 21 октября 2023 года. Торжественную церемонию посетил председатель наблюдательного совета Всероссийской федерации волейбола (ВФВ). Гостями торжественного мероприятия также стали полномочный представитель Президента РФ в ЮФО Владимир Устинов, губернатор Краснодарского края Вениамин Кондратьев.</p>
     <p>Финальным и предельно значимым событием торжества стало открытие Аллеи Славы отечественного волейбола, которая будет символизировать связь прошлого с будущим в истории волейбола.</p>
     <p>В предстоящем 2024-2025 игровом сезоне арена примет первые домашние матчи нашей команды.</p>
     <p>Вместимость арены составляет 1500 человек. В спортивной зоне предусмотрены оборудованные раздевалки, тренерские, медицинский кабинет, а также арена оснащена новейшей мультимедиа-инфраструктурой.</p>
     <p>Кроме этого, в УСК «Волейград Арена» расположен бассейн с пятью дорожками и трибунами для зрителей на 150 мест, а также: тренажерный зал, 2 зала для групповых занятий, тренировочные площадки.</p>
-    <div class="slider_multiple_3 owl-carousel">
+    <?/*<div class="slider_multiple_3 owl-carousel">
         <div>
             <img src="/upload/medialibrary/d27/yhz07pbczvrb32yl3dcpqkhqlsxsnh0x.jpg"/>
         </div>
@@ -79,6 +92,17 @@ $APPLICATION->SetTitle("Арена");
     </div>
     <div class="mb100 slide_for_content">
         <div class="nav_by_slider nav_by_slider_multiple_3"></div>
+    </div>*/?>
+</div></article>
+<?if(!empty($arImg)):?>
+	<div class="container_ui n26-club-gallery">
+        <div class="owl-carousel n26-club-slider">
+            <?
+				foreach ($arImg as $img):
+					echo $img;
+				endforeach; 
+			?>
+        </div>
     </div>
-</div>
+<?endif;?>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

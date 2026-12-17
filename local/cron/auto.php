@@ -5,29 +5,54 @@ use Module\Project\Controller\Api;
 $_SERVER["DOCUMENT_ROOT"] = '/home/bitrix/www';
 require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php");
 global $DB;
-//Получаем uid команды Динамо Анапы
-$arTeamDinamoAnapa = Module\Project\Helpers\Utils::getTeamByCode('vk-dinamo-anapa-anapa');
-$uidTeamDinamoAnapa = $arTeamDinamoAnapa['XML_ID'];
-//\_::dd($uidTeamDinamoAnapa);
-$uidTeamDinamoAnapa = '01JZT58VDW0W581AJDCPQT1203';
-//01H5VQWAN1MHTH1BNJKGEW05D6
-//Новый ид команды Анапа == 01JZT58VDW0W581AJDCPQT1203
+$teamNameDinamoAnapa = 'Динамо-Анапа';
 
 echo "start competitionAction";
 $arCalendar = Api::competitionAction();
 foreach ($arCalendar as $item) {
     if ($item->sex == 0) {//Если игра Женская
-        //$obGames = Api::gameAction($item->ulid,
-        //    $uidTeamDinamoAnapa);//Получаем информацию детально о Игре в которых участвует только команда Динамо-Анапы
         $obGames = [];
-        $obAllGames = Api::gameAction($item->ulid, $uidTeamDinamoAnapa);
-        if (!$obAllGames) continue;
+        // UID команды в API может меняться, поэтому получаем все игры
+        // страницами и определяем команду по названию.
+        $gameLimit = 1000;
+        $gameOffset = 0;
+        // Защита от бесконечного цикла; обычно остановка происходит
+        // раньше, когда API возвращает пустую страницу.
+        $maxGamePages = 15;
+        $seenGamePages = [];
 
-        foreach ($obAllGames as $obGame) {
-            if (($obGame->teamAId == $uidTeamDinamoAnapa || $obGame->teamBId == $uidTeamDinamoAnapa) && $obGame->competition_id == $item->ulid) {
-                $obGames[] = $obGame;
+        for ($gamePage = 0; $gamePage < $maxGamePages; $gamePage++) {
+            $pageGames = Api::gameAction(
+                $item->ulid,
+                '',
+                '&multi=0&offset=' . $gameOffset,
+                $gameLimit
+            );
+
+            if (!$pageGames) {
+                break;
             }
+
+            $firstGame = reset($pageGames);
+            $lastGame = end($pageGames);
+            $pageKey = md5(count($pageGames) . ':' . ($firstGame->ulid ?? '') . ':' . ($lastGame->ulid ?? ''));
+            if (isset($seenGamePages[$pageKey])) {
+                break;
+            }
+            $seenGamePages[$pageKey] = true;
+
+            foreach ($pageGames as $obGame) {
+                if ($obGame->TeamA_title == $teamNameDinamoAnapa || $obGame->TeamB_title == $teamNameDinamoAnapa) {
+                    $obGames[] = $obGame;
+                }
+            }
+
+            // API возвращает страницы меньшего размера, чем limit=1000.
+            // Поэтому окончание загрузки определяем только по пустому ответу.
+            $gameOffset += count($pageGames);
+            unset($pageGames);
         }
+
         $isCreatEvent = count($obGames) > 0;//флаг создания события в Инфоблоке календаря
         if ($isCreatEvent) { // Если флаг == True
 
@@ -128,7 +153,7 @@ foreach ($arCalendar as $item) {
                 foreach ($arInfoTournament as $keyInfoTournament => $InfoTournament) {
                     foreach ($InfoTournament->grid as $keyGroup => $itemTournament) {//Группы
                         foreach ($itemTournament as $arTeam) {
-                            if ($arTeam->team_title == 'Динамо-Анапа') {
+                            if ($arTeam->team_title == $teamNameDinamoAnapa) {
                                 $arKeyTournament[] = $keyInfoTournament;
                                 $arIdGroup[$keyInfoTournament][] = $keyGroup;
                             }

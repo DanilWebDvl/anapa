@@ -13,7 +13,16 @@
 /** @var \CBitrixComponent $component */
 $this->setFrameMode(true);
 ?>
-<? if (!empty($arResult)): ?>
+<? if (!empty($arResult)):
+$academy = []; $others = [];
+foreach ($arResult as $item) {
+    if (mb_stripos($item['TEXT'], 'Академ') !== false) { $item['TEXT'] = 'Академия ВФВ'; $academy[] = $item; }
+    else $others[] = $item;
+}
+$insert = count($others);
+foreach ($others as $i => $item) if (mb_stripos($item['TEXT'], 'Волейград') !== false) { $insert = $i; break; }
+array_splice($others, $insert, 0, $academy); $arResult = $others;
+?>
     <ul class="flex flex-center">
         <? foreach ($arResult as $arItem): ?>
             <li class="part<?=($arItem['SELECTED'] == true) ? ' active' : '' ?>">

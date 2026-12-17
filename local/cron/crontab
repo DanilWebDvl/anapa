@@ -1,0 +1,6 @@
+*/10 * * * * bash ~/.websever
+*/1 * * * * /usr/bin/php -f /home/bitrix/www/bitrix/php_interface/cron_events.php
+*/20 * * * * /usr/bin/php -f /home/bitrix/www/local/cron/auto.php >> /home/bitrix/www/local/cron/auto.log 2>&1
+
+# Обновление игр Динамо-Анапа каждые 10 минут
+*/10 * * * * /usr/bin/php /home/bitrix/www/local/cron/update_dinamo_games.php >> /home/bitrix/www/local/cron/update_dinamo_games.log 2>&1

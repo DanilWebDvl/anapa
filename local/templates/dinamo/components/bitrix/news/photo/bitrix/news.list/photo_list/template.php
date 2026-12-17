@@ -22,7 +22,7 @@ $this->setFrameMode(true);
             <? if (!empty($arItem['PROPERTIES']['MORE_PHOTO']['VALUE'])) {
                 foreach ($arItem['PROPERTIES']['MORE_PHOTO']['VALUE'] as $keyIndex => $PROPERTY_PHOTO) {
                     $link = CFile::GetPath($PROPERTY_PHOTO);
-                    if (!empty($arItem['PREVIEW_PICTURE'])) {
+                    if (!empty($PROPERTY_PHOTO)) {
                         $RESIZE = CFile::ResizeImageGet($PROPERTY_PHOTO, ['width' => 1230, 'height' => 870])['src'];
                     } else {
                         $RESIZE = SITE_TEMPLATE_PATH . '/img/empty.jpg';
@@ -31,7 +31,7 @@ $this->setFrameMode(true);
                     <div class="js_pager_card pager_card pos-rel 66" href="<?= $link ?>"
                          data-fancybox="gallery">
 
-                        <picture><div style="background: url(<?= $RESIZE ?>)" class="sb_img"></div></picture>
+                        <picture><img src="<?=htmlspecialcharsbx($RESIZE)?>" alt="<?=htmlspecialcharsbx($arItem['PROPERTIES']['MORE_PHOTO']['DESCRIPTION'][$keyIndex] ?: $arItem['NAME'])?>" loading="lazy" decoding="async" width="1230" height="870"></picture>
 
                         <div class="text-place flex flex-bottom smooth_back color_line sky">
                             <span class="content-slide">
@@ -47,7 +47,7 @@ $this->setFrameMode(true);
             } else { ?>
             <div class="js_pager_card pager_card pos-rel 77" href="<?= $arItem['DETAIL_PICTURE']['SRC'] ?>"
                  data-fancybox="gallery">
-                <picture><img src="<?= $arItem['PREVIEW_PICTURE']['RESIZE'] ?>" alt=""></picture>
+                <picture><img src="<?= $arItem['PREVIEW_PICTURE']['RESIZE'] ?>" alt="<?=htmlspecialcharsbx($arItem['NAME'])?>" loading="lazy" decoding="async"></picture>
                 <div class="text-place flex flex-bottom smooth_back color_line sky">
                     <span class="content-slide">
                         <div class="flex flex-between flex-a-center">

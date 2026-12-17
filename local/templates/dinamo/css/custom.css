@@ -134,3 +134,41 @@ body.active_menu .container_ui .logo_place path.mob_logo {
 .sb_width_full{
   width: 100%;
 }
+
+.owl-carousel .owl-nav button.owl-prev,
+.owl-carousel .owl-nav button.owl-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    
+    width: 50px;
+    height: 80px;
+    margin: 0;
+    
+    background: rgba(38, 150, 245, 0.9);
+    color: #fff;
+    
+    font-size: 40px;
+    line-height: 1;
+}
+
+.container_content .owl-carousel .owl-nav button.owl-prev {
+    left: -10px;
+	background: rgba(38, 150, 245, 0.9);
+}
+
+.container_content .owl-carousel .owl-nav button.owl-next {
+    right: -10px;
+	background: rgba(38, 150, 245, 0.9);
+}
+
+.container_content .owl-carousel .owl-nav .owl-next.disabled, .container_content .owl-carousel .owl-nav .owl-prev.disabled{
+	background: rgba(38, 150, 245, 0.2);
+}
+
+.container_content .owl-next span,.container_content .owl-prev span{
+	font-size: 48px;
+    font-weight: bold;
+    line-height: 24px;
+	color:white;
+}

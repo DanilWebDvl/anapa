@@ -114,6 +114,34 @@ class Utils
         if (empty($iblock)) {
             return false;
         }
+        // Prefer the API identifier, then an exact configured team name.
+        $select = ['PROPERTY_NAME_VOLLEY', 'ID', 'IBLOCK_ID', 'NAME', 'XML_ID'];
+        if ($xml_id) {
+            $team = \CIBlockElement::GetList(
+                [],
+                ['ACTIVE' => 'Y', 'IBLOCK_ID' => $iblock, '=XML_ID' => $xml_id],
+                false,
+                ['nTopCount' => 1],
+                $select
+            )->GetNext();
+            if ($team) {
+                return $team;
+            }
+        }
+        if ($name) {
+            $team = \CIBlockElement::GetList(
+                [],
+                ['ACTIVE' => 'Y', 'IBLOCK_ID' => $iblock,
+                    ['LOGIC' => 'OR', '=NAME' => $name, '=PROPERTY_NAME_VOLLEY' => $name]],
+                false,
+                ['nTopCount' => 1],
+                $select
+            )->GetNext();
+            if ($team) {
+                return $team;
+            }
+        }
+
         $arFilter = [
             'ACTIVE' => 'Y',
             'IBLOCK_ID' => $iblock,

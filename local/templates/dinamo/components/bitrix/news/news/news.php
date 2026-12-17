@@ -13,6 +13,8 @@
 $this->setFrameMode(true);
 global $filterResult;
 $filterResult['!PROPERTY_SCORE'] = false;
+$filterResult['!PROPERTY_SET'] = false;
+$filterResult['!=PROPERTY_SCORE'] = ':';
 include 'filter.php';
 ?>
 <section class="page_news_place def_pt_page">

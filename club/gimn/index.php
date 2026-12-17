@@ -23,7 +23,7 @@ $APPLICATION->SetTitle("Гимн");
     );
     ?>
 </div>
-<div class="container_content">
+<article class="container_ui n26-club-copy n26-anthem">
 <?$APPLICATION->IncludeComponent(
 	"bitrix:player", 
 	".default", 
@@ -32,7 +32,7 @@ $APPLICATION->SetTitle("Гимн");
 		"AUTOSTART" => "N",
 		"AUTOSTART_ON_SCROLL" => "N",
 		"MUTE" => "N",
-		"PATH" => "/upload/medialibrary/1fe/zvzn8kzv74oktpziqyzb7juhlehox64m.mp4",
+		"PATH" => "/upload/pdf/medialibrary/1fe/zvzn8kzv74oktpziqyzb7juhlehox64m.mp4",
 		"PLAYBACK_RATE" => "1",
 		"PLAYER_ID" => "",
 		"PLAYER_TYPE" => "auto",
@@ -53,7 +53,7 @@ $APPLICATION->SetTitle("Гимн");
 <br>
 <h2>Текст гимна</h2>
 
-ОЛЕ-ОЛЕ, МЫ НА ВОЛЕЙБОЛЕ!<br>
+<div class="n26-prose-panel">ОЛЕ-ОЛЕ, МЫ НА ВОЛЕЙБОЛЕ!<br>
  <br>
  Горы - дают нам силу,<br>
  Солнце - даёт нам страсть!<br>
@@ -77,5 +77,5 @@ $APPLICATION->SetTitle("Гимн");
  <br>
  Автор слов: Екатерина Макрогузова @makromuza, Андрей Дущенко<br>
 Автор музыки: Никита Лободин @nikitalobodi
-</div>
+</div></article>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
